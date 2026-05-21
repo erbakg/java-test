@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<scheduled-jobs xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+  <scheduled-job
+    name="nbkr.currency.rate.daily"
+    active="true"
+    description="Import daily exchange rates from the National Bank of the Kyrgyz Republic."
+    job="kg.nbkr.axelor.currency.jobs.CurrencyRateDailyJob"
+    cron="0 0 9 * * ?" />
+</scheduled-jobs>

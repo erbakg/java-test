@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/domain-models
+  https://axelor.com/xml/ns/domain-models/domain-models_7.4.xsd">
+
+  <module name="currency-rate"
+    package="kg.nbkr.axelor.currency.db"
+    repo-package="kg.nbkr.axelor.currency.db.repo"
+    table-prefix="nbkr" />
+
+  <entity name="CurrencyRate" table="nbkr_currency_rate">
+    <string name="code" title="Currency code" required="true" max="3" index="true" />
+    <string name="name" title="Currency name" required="true" max="255"
+      namecolumn="true" search="code,name" />
+    <integer name="nominal" title="Nominal" required="true" min="1" />
+    <decimal name="rate" title="Rate to KGS" required="true" precision="19" scale="6" />
+    <date name="date" title="Rate date" required="true" column="rate_date" index="true" />
+
+    <unique-constraint columns="date,code" name="uni_nbkr_currency_rate_date_code" />
+  </entity>
+</domain-models>

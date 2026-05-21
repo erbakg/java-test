@@ -1,0 +1,8 @@
+plugins {
+  id 'com.axelor.app'
+}
+
+axelor {
+  title = 'NBKR :: Currency Rates'
+  description = 'Imports official daily exchange rates from the National Bank of the Kyrgyz Republic.'
+}

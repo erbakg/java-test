@@ -1,0 +1,26 @@
+plugins {
+  id 'com.axelor.app'
+}
+
+axelor {
+  title = 'NBKR Currency Rates'
+  description = 'Currency rate import module for NBKR daily XML rates.'
+}
+
+allprojects {
+  group = 'kg.nbkr.axelor'
+  version = '1.0.0'
+
+  pluginManager.withPlugin('java') {
+    java {
+      toolchain {
+        languageVersion = JavaLanguageVersion.of(11)
+      }
+    }
+  }
+}
+
+dependencies {
+  implementation project(':modules:axelor-currency-rate')
+  runtimeOnly 'org.postgresql:postgresql:42.7.5'
+}

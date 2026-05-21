@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres:14-alpine
+    container_name: nbkr-axelor-db
+    environment:
+      TZ: ${TZ:-Asia/Bishkek}
+      POSTGRES_DB: ${POSTGRES_DB:-axelor_nbkr}
+      POSTGRES_USER: ${POSTGRES_USER:-axelor}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-axelor}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U axelor -d axelor_nbkr"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    image: gradle:7.6.4-jdk11
+    container_name: nbkr-axelor-app
+    working_dir: /workspace
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      TZ: ${TZ:-Asia/Bishkek}
+      AXELOR_CONFIG: /workspace/config/axelor-docker.properties
+      GRADLE_USER_HOME: /workspace/.gradle-cache
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    volumes:
+      - .:/workspace
+    command: ["gradle", "--no-daemon", "run"]
+
+volumes:
+  postgres-data:

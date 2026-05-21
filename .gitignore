@@ -1,0 +1,11 @@
+.gradle/
+.gradle-cache/
+build/
+out/
+target/
+*.class
+*.log
+.env
+.DS_Store
+modules/**/build/
+src-gen/

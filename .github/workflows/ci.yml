@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run parser smoke test
+        run: >
+          docker run --rm
+          -v "$PWD":/workspace
+          -w /workspace
+          gradle:7.6.4-jdk11
+          sh scripts/dev/check-parser.sh
+      - name: Build Axelor project
+        run: >
+          docker run --rm
+          -v "$PWD":/workspace
+          -w /workspace
+          -e GRADLE_USER_HOME=/workspace/.gradle-cache
+          gradle:7.6.4-jdk11
+          gradle --no-daemon clean build

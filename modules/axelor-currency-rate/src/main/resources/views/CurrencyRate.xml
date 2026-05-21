@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/object-views
+  https://axelor.com/xml/ns/object-views/object-views_7.4.xsd">
+
+  <menuitem name="menu-nbkr-currency-rate-root"
+    title="NBKR Currency Rates"
+    icon="currency-exchange" />
+
+  <menuitem name="menu-nbkr-currency-rate-list"
+    parent="menu-nbkr-currency-rate-root"
+    title="Currency Rates"
+    action="nbkr.currency.rate.all" />
+
+  <action-view name="nbkr.currency.rate.all"
+    title="Currency Rates"
+    model="kg.nbkr.axelor.currency.db.CurrencyRate">
+    <view type="grid" name="nbkr-currency-rate-grid" />
+    <view type="form" name="nbkr-currency-rate-form" />
+  </action-view>
+
+  <action-method name="nbkr.currency.rate.sync">
+    <call class="kg.nbkr.axelor.currency.web.CurrencyRateController" method="sync" />
+  </action-method>
+
+  <grid name="nbkr-currency-rate-grid"
+    title="Currency Rates"
+    model="kg.nbkr.axelor.currency.db.CurrencyRate"
+    orderBy="date,code">
+    <toolbar>
+      <button name="syncRates" title="Update from NBKR" onClick="nbkr.currency.rate.sync" />
+    </toolbar>
+    <field name="date" />
+    <field name="code" />
+    <field name="name" />
+    <field name="nominal" />
+    <field name="rate" />
+  </grid>
+
+  <form name="nbkr-currency-rate-form"
+    title="Currency Rate"
+    model="kg.nbkr.axelor.currency.db.CurrencyRate">
+    <toolbar>
+      <button name="syncRates" title="Update from NBKR" onClick="nbkr.currency.rate.sync" />
+    </toolbar>
+    <panel name="mainPanel" title="Rate">
+      <field name="date" readonly="true" />
+      <field name="code" readonly="true" />
+      <field name="name" readonly="true" />
+      <field name="nominal" readonly="true" />
+      <field name="rate" readonly="true" />
+    </panel>
+  </form>
+</object-views>
